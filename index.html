@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <h1>Student Management System</h1>
+            <p class="subtitle">CRUD REST API Assignment with PHP & MySQL</p>
+			<p class="subtitle">Submitted By Muhmmad Sufian Ali</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Form card: add / update record -->
+        <section class="card form-card">
+            <h2 id="formTitle">Add New Student</h2>
+
+            <form id="studentForm">
+                <input type="hidden" id="studentId">
+
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="e.g. Ahmed Raza" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="e.g. ahmed@example.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" placeholder="e.g. 21" min="1" max="150" required>
+                </div>
+
+                <div class="field">
+                    <label for="city">City</label>
+                    <input type="text" id="city" placeholder="e.g. Jhang" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="btn btn-primary">Add Student</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary" style="display:none;">Cancel</button>
+                </div>
+            </form>
+
+            <p id="formMessage" class="message"></p>
+        </section>
+
+        <!-- Records table -->
+        <section class="card table-card">
+            <div class="table-header">
+                <h2>All Students</h2>
+                <button id="refreshBtn" class="btn btn-outline">Refresh</button>
+            </div>
+
+            <div class="table-wrap">
+                <table id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>City</th>
+                            <th>Created At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsBody">
+                        <!-- JS ye rows fill karega -->
+                    </tbody>
+                </table>
+                <p id="emptyState" class="empty-state" style="display:none;">No students found yet. Add one above.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
